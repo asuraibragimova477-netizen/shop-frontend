@@ -1,10 +1,9 @@
 import { Link, useSearchParams } from "react-router-dom";
 
-export default function CategorySidebar() {
+export default function CategoryList() {
     const [searchParams] = useSearchParams();
     const currentCategory = searchParams.get("category");
 
-    // Масив категорій з відповідними іконками з вашого дизайну
     const categories = [
         {
             name: "Електроніка",
@@ -118,7 +117,6 @@ export default function CategorySidebar() {
     return (
         <aside className="w-[242px] bg-white rounded-2xl border border-gray-100 p-3 shadow-sm select-none shrink-0 hidden lg:block">
             <ul className="flex flex-col gap-0.5">
-                {/* Кнопка "Усі товари" (скидання фільтру) */}
                 <li>
                     <Link
                         to="/"
@@ -143,8 +141,7 @@ export default function CategorySidebar() {
                             <span>Усі товари</span>
                         </div>
                         <svg
-                            className={`w-3 h-3 transition ${!currentCategory ? "text-purple-600" : "text-gray-400 group-hover:text-purple-600"
-                                }`}
+                            className={`w-3 h-3 transition ${!currentCategory ? "text-purple-600" : "text-gray-400 group-hover:text-purple-600"}`}
                             fill="none"
                             stroke="currentColor"
                             strokeWidth="2.5"
@@ -155,7 +152,6 @@ export default function CategorySidebar() {
                     </Link>
                 </li>
 
-                {/* Список категорій */}
                 {categories.map((category) => {
                     const isActive = currentCategory === category.name;
 
@@ -184,8 +180,7 @@ export default function CategorySidebar() {
                                     <span>{category.name}</span>
                                 </div>
                                 <svg
-                                    className={`w-3 h-3 transition ${isActive ? "text-purple-600" : "text-gray-400 group-hover:text-purple-600"
-                                        }`}
+                                    className={`w-3 h-3 transition ${isActive ? "text-purple-600" : "text-gray-400 group-hover:text-purple-600"}`}
                                     fill="none"
                                     stroke="currentColor"
                                     strokeWidth="2.5"

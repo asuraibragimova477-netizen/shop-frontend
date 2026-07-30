@@ -3,86 +3,104 @@ import { Link } from "react-router-dom";
 export default function Footer() {
     return (
         <>
-            {/* Зелена лінія-розділювач (Прибрано mt-10) */}
-            <div className="w-full h-[2px] bg-[#42b44d]"></div>
-
-            {/* Основний блок Footer */}
-            <footer className="bg-white">
+            <footer className="bg-white border-t border-gray-100">
                 <div className="max-w-[1320px] mx-auto px-4 py-8">
-                    <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+                    {/* Сітка на 6 колонок: 2 для логотипу, по 1 для кожного списку посилань */}
+                    <div className="grid grid-cols-2 lg:grid-cols-6 gap-6">
 
-                        {/* Логотип та соцмережі */}
-                        <div className="col-span-2 md:col-span-1 flex flex-col gap-5">
-                            <Link to="/" className="flex items-center gap-2">
-                                <div className="w-9 h-9 bg-[#eafbef] rounded-full flex items-center justify-center text-xl">🐸</div>
-                                <span className="text-[15px] leading-tight font-extrabold text-[#2bb35a]">
-                                    froggy<br /><span className="text-gray-800 font-bold -mt-1 block text-[15px]">place</span>
-                                </span>
-                            </Link>
-
-                            <div>
-                                <p className="text-xs font-semibold text-gray-700 mb-2">Ми в соціальних мережах</p>
-                                <div className="flex gap-2.5 text-gray-500">
-                                    <a href="#" className="hover:text-[#42b44d] transition-colors">
-                                        <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.5" fill="currentColor" stroke="none" /></svg>
-                                    </a>
-                                    <a href="#" className="hover:text-[#42b44d] transition-colors">
-                                        <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24"><path d="M17 2H7a5 5 0 00-5 5v10a5 5 0 005 5h6.5L20 17.5V7a5 5 0 00-5-5z" /><path d="M7 8l4 2.6L15 8" /></svg>
-                                    </a>
-                                    <a href="#" className="hover:text-[#42b44d] transition-colors">
-                                        <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24"><path d="M21 4L3 11.5l6 2.2M21 4l-3.2 16-7.8-6.3M21 4L9.8 13.7M9.8 13.7V19l3-2.7" /></svg>
-                                    </a>
-                                    <a href="#" className="hover:text-[#42b44d] transition-colors">
-                                        <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24"><path d="M14 9V6a2 2 0 012-2h2V1h-3a4 4 0 00-4 4v4H8v3h3v9h3v-9h3l1-3h-4z" /></svg>
-                                    </a>
-                                    <a href="#" className="hover:text-[#42b44d] transition-colors">
-                                        <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24"><path d="M16 8a4 4 0 01-4-4M16 8a4 4 0 004 4v4a8 8 0 01-8-8" /><rect x="4" y="10" width="8" height="10" rx="3" /><path d="M16 4v12" /></svg>
-                                    </a>
-                                </div>
+                        {/* Логотип та соцмережі (Займає 2 колонки на великих екранах) */}
+                        <div className="col-span-2 lg:col-span-2">
+                            <div className="flex items-center gap-2 mb-1">
+                                <Link to="/">
+                                    <img src="/img/Group 90.png" className="h-10 object-contain" alt="Froggy Place" />
+                                </Link>
+                            </div>
+                            <p className="text-xs font-semibold text-gray-700 mt-5 mb-2">Ми в соціальних мережах</p>
+                            <div className="flex gap-2">
+                                {/* Instagram */}
+                                <a href="#" className="bg-gradient-to-tr from-[#fdc468] via-[#e1306c] to-[#833ab4] rounded-full flex items-center justify-center w-8 h-8 hover:opacity-90 transition shadow-sm">
+                                    <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.332.014 7.052.072 2.695.272.273 2.69.073 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.332 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.668-.072-4.948-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                                    </svg>
+                                </a>
+                                {/* WhatsApp */}
+                                <a href="#" className="bg-[#25D366] rounded-full flex items-center justify-center w-8 h-8 hover:opacity-90 transition shadow-sm">
+                                    <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.92C21.96 6.45 17.5 2 12.04 2zm5.85 14.06c-.25.7-1.44 1.33-1.99 1.4-.51.07-1.16.1-1.87-.12-.43-.13-.98-.32-1.7-.62-2.98-1.29-4.93-4.28-5.08-4.48-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.05-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.68.53.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.26 1.64 2.04 1.12 1 2.07 1.31 2.37 1.46.3.15.47.13.65-.07.17-.2.73-.85.93-1.14.2-.3.4-.24.65-.15.27.1 1.68.79 1.97.94.28.14.47.21.54.33.07.13.07.72-.18 1.4z" />
+                                    </svg>
+                                </a>
+                                {/* Telegram */}
+                                <a href="#" className="bg-[#26A5E4] rounded-full flex items-center justify-center w-8 h-8 hover:opacity-90 transition shadow-sm">
+                                    <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M22 3.5L2.5 11.2c-1 .4-1 1.9.1 2.2l4.7 1.5 1.8 5.7c.3.9 1.4 1.1 2.1.4l2.6-2.6 4.7 3.5c.9.6 2.1.1 2.3-1L23.9 5c.2-1.1-.9-1.9-1.9-1.5zM8.9 14.8l-1.3-4.2 9.6-6-7.4 6.9 -.9 3.3z" />
+                                    </svg>
+                                </a>
+                                {/* Facebook */}
+                                <a href="#" className="bg-[#1877F2] rounded-full flex items-center justify-center w-8 h-8 hover:opacity-90 transition shadow-sm">
+                                    <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M22.675 0h-21.35C.6 0 0 .6 0 1.326v21.348C0 23.4.6 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.464.099 2.795.143v3.24h-1.919c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.4 24 24 23.4 24 22.674V1.326C24 .6 23.4 0 22.675 0z" />
+                                    </svg>
+                                </a>
+                                {/* TikTok */}
+                                <a href="#" className="bg-black rounded-full flex items-center justify-center w-8 h-8 hover:opacity-90 transition shadow-sm">
+                                    <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.65 3.09 1.79 4.17 1.13 1.11 2.73 1.62 4.28 1.79v4.03c-1.46-.05-2.93-.36-4.25-.99-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.43 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+                                    </svg>
+                                </a>
                             </div>
                         </div>
 
                         {/* Інформація про компанію */}
                         <div>
-                            <h4 className="font-bold text-gray-900 text-[13px] mb-3">Інформація про компанію</h4>
+                            <h4 className="font-bold text-gray-900 text-[13px] mb-4">Інформація про компанію</h4>
                             <ul className="space-y-3 text-[13px] text-gray-500">
-                                <li><Link to="#" className="hover:text-[#42b44d] transition-colors">Про нас</Link></li>
-                                <li><Link to="#" className="hover:text-[#42b44d] transition-colors">Вакансії</Link></li>
-                                <li><Link to="#" className="hover:text-[#42b44d] transition-colors">Контакти</Link></li>
+                                <li><Link to="/about" className="hover:text-[#42b44d] transition-colors">Про нас</Link></li>
+                                <li><Link to="/terms" className="hover:text-[#42b44d] transition-colors">Умови використання сайту</Link></li>
+                                <li><Link to="/vacancies" className="hover:text-[#42b44d] transition-colors">Вакансії</Link></li>
+                                <li><Link to="/contacts" className="hover:text-[#42b44d] transition-colors">Контакти</Link></li>
+                                <li><Link to="/categories" className="hover:text-[#42b44d] transition-colors">Всі категорії</Link></li>
                             </ul>
                         </div>
 
                         {/* Допомога */}
                         <div>
-                            <h4 className="font-bold text-gray-900 text-[13px] mb-3">Допомога</h4>
+                            <h4 className="font-bold text-gray-900 text-[13px] mb-4">Допомога</h4>
                             <ul className="space-y-3 text-[13px] text-gray-500">
-                                <li><Link to="#" className="hover:text-[#42b44d] transition-colors">Доставка та оплата</Link></li>
-                                <li><Link to="#" className="hover:text-[#42b44d] transition-colors">Гарантія</Link></li>
-                                <li><Link to="#" className="hover:text-[#42b44d] transition-colors">Повернення товару</Link></li>
+                                <li><Link to="/delivery" className="hover:text-[#42b44d] transition-colors">Доставка та оплата</Link></li>
+                                <li><Link to="/installments" className="hover:text-[#42b44d] transition-colors">Кредит та оплата частинами</Link></li>
+                                <li><Link to="/warranty" className="hover:text-[#42b44d] transition-colors">Гарантія</Link></li>
+                                <li><Link to="/returns" className="hover:text-[#42b44d] transition-colors">Повернення товару</Link></li>
+                                <li><Link to="/service" className="hover:text-[#42b44d] transition-colors">Сервісні центри</Link></li>
                             </ul>
                         </div>
 
                         {/* Сервіси */}
                         <div>
-                            <h4 className="font-bold text-gray-900 text-[13px] mb-3">Сервіси</h4>
+                            <h4 className="font-bold text-gray-900 text-[13px] mb-4">Сервіси</h4>
                             <ul className="space-y-3 text-[13px] text-gray-500">
-                                <li><Link to="#" className="hover:text-[#42b44d] transition-colors">Бонусний рахунок Froggy</Link></li>
-                                <li><Link to="#" className="hover:text-[#42b44d] transition-colors">Подарункові сертифікати</Link></li>
+                                <li><Link to="/bonus" className="hover:text-[#42b44d] transition-colors">Бонусний рахунок Froggy</Link></li>
+                                <li><Link to="/card" className="hover:text-[#42b44d] transition-colors">Картка Froggy Place</Link></li>
+                                <li><Link to="/gift-cards" className="hover:text-[#42b44d] transition-colors">Подарункові сертифікати</Link></li>
+                                <li><Link to="/exchange" className="hover:text-[#42b44d] transition-colors">Froggy обмін</Link></li>
+                                <li><Link to="/corporate" className="hover:text-[#42b44d] transition-colors">Корпоративним клієнтам</Link></li>
                             </ul>
                         </div>
 
                         {/* Партнерам */}
                         <div>
-                            <h4 className="font-bold text-gray-900 text-[13px] mb-3">Партнерам</h4>
+                            <h4 className="font-bold text-gray-900 text-[13px] mb-4">Партнерам</h4>
                             <ul className="space-y-3 text-[13px] text-gray-500">
-                                <li><Link to="#" className="hover:text-[#42b44d] transition-colors">Продавати на Froggy Place</Link></li>
-                                <li><Link to="#" className="hover:text-[#42b44d] transition-colors">Реклама на сайті</Link></li>
+                                <li><Link to="/sell" className="hover:text-[#42b44d] transition-colors">Продавати на Froggy Place</Link></li>
+                                <li><Link to="/advertising" className="hover:text-[#42b44d] transition-colors">Реклама на сайті</Link></li>
+                                <li><Link to="/partnership" className="hover:text-[#42b44d] transition-colors">Співпраця з нами</Link></li>
+                                <li><Link to="/franchising" className="hover:text-[#42b44d] transition-colors">Франчайзинг</Link></li>
+                                <li><Link to="/rent" className="hover:text-[#42b44d] transition-colors">Оренда приміщень</Link></li>
                             </ul>
                         </div>
                     </div>
 
-                    <div className="mt-10 flex items-center justify-center">
-                        <p className="text-xs text-gray-400">© 2024 FROGGYplace. Всі права захищені.</p>
+                    <div className="border-t border-gray-100 mt-10 pt-6 flex flex-col md:flex-row items-center justify-start">
+                        <p className="text-xs text-gray-400">© 2026 FROGGYplace. Всі права захищені.</p>
                     </div>
                 </div>
             </footer>

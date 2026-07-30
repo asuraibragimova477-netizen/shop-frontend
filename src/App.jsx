@@ -41,12 +41,19 @@ import ChatWidget from "./components/ChatWidget.jsx";
 import MobileMenu from "./components/MobileMenu.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
 import TermsPage from './pages/TermsPage.jsx';
+import VacanciesPage from './pages/VacanciesPage.jsx';
+import ContactsPage from "./pages/ContactsPage.jsx";
+import FaqPage from "./pages/FaqPage.jsx";
 
 // Імпорт сторінок адмінки
 import AdminLayout from "./layouts/AdminLayout";
 import AdminProductsPage from "./pages/admin/AdminProductsPage";
 import CreateProductPage from "./pages/admin/CreateProductPage";
 import EditProductPage from "./pages/admin/EditProductPage.jsx";
+import AdminCategoriesPage from "./pages/admin/AdminCategoriesPage";
+import AdminOrdersPage from "./pages/admin/AdminOrdersPage";
+import AdminUsersPage from "./pages/admin/AdminUsersPage";
+
 
 // Створюємо обгортку для публічної частини магазину
 const StoreLayout = () => (
@@ -63,7 +70,8 @@ export default function App() {
   const { token, customer, fetchMe } = useAuthStore();
 
   useEffect(() => {
-    if (token && !customer) {
+    const hasCustomer = customer && Object.keys(customer).length > 0;
+    if (token && !hasCustomer) {
       fetchMe();
     }
   }, [token, customer, fetchMe]);
@@ -108,6 +116,9 @@ export default function App() {
         <Route path="/mobile-menu" element={<MobileMenu />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/terms" element={<TermsPage />} />
+        <Route path="/vacancies" element={<VacanciesPage />} />
+        <Route path="/contacts" element={<ContactsPage />} />
+        <Route path="/faq" element={<FaqPage />} />
       </Route>
 
       {/* ⚙️ АДМІН-ПАНЕЛЬ */}
@@ -115,6 +126,9 @@ export default function App() {
         <Route index element={<AdminProductsPage />} />
         <Route path="create" element={<CreateProductPage />} />
         <Route path="edit/:id" element={<EditProductPage />} />
+        <Route path="categories" element={<AdminCategoriesPage />} />
+        <Route path="orders" element={<AdminOrdersPage />} />
+        <Route path="users" element={<AdminUsersPage />} />
       </Route>
     </Routes>
   );
