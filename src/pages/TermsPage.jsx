@@ -16,7 +16,7 @@ export default function TermsPage() {
         { path: "/warranty", label: "Гарантія" },
         { path: "/returns", label: "Повернення товару" },
         { path: "/service", label: "Сервісні центри" },
-        { path: "/bonus", label: "Бонусний рахунок Froggy" },
+        { path: "/bonus-centers", label: "Бонусний рахунок Froggy" },
         { path: "/card", label: "Картка Froggy Place" },
         { path: "/gift-cards", label: "Подарункові сертифікати" },
         { path: "/exchange", label: "Froggy обмін" },
@@ -41,8 +41,8 @@ export default function TermsPage() {
                                 <Link
                                     to={link.path}
                                     className={`block px-3 py-2 rounded-xl transition ${isActive
-                                            ? "bg-green-50 text-[#42b44d]" // Активний стан
-                                            : "hover:bg-gray-50 hover:text-purple-600" // Звичайний стан
+                                        ? "bg-green-50 text-[#42b44d]" // Активний стан
+                                        : "hover:bg-gray-50 hover:text-purple-600" // Звичайний стан
                                         }`}
                                 >
                                     {link.label}

@@ -16,12 +16,16 @@ export default function AboutPage() {
         { path: "/warranty", label: "Гарантія" },
         { path: "/returns", label: "Повернення товару" },
         { path: "/service-centers", label: "Сервісні центри" },
-        { path: "/bonus", label: "Бонусний рахунок Froggy" },
+        { path: "/bonus-centers", label: "Бонусні центри" },
         { path: "/card", label: "Картка Froggy Place" },
         { path: "/certificates", label: "Подарункові сертифікати" },
         { path: "/exchange", label: "Froggy обмін" },
         { path: "/corporate", label: "Корпоративним клієнтам" },
         { path: "/sell", label: "Продавати на Froggy Place" },
+        { path: "/advertising", label: "Реклама на сайті" },
+        { path: "/partnership", label: "Співпраця з нами" },
+        { path: "/franchising", label: "Франчайзинг" },
+        { path: "/rent", label: "Оренда приміщень" },
     ];
 
     return (
@@ -29,7 +33,7 @@ export default function AboutPage() {
             <div className="w-full max-w-[1320px] mx-auto px-4 flex flex-col lg:flex-row gap-8">
 
                 {/* САЙДБАР (Бокове меню) */}
-                <aside className="w-full lg:w-[280px] shrink-0">
+                <aside className="w-full lg:w-[280px] shrink-0 hidden lg:block">
                     <div className="bg-white rounded-2xl shadow-sm p-4 sticky top-[80px]">
                         <ul className="flex flex-col gap-1">
                             {sidebarLinks.map((link) => {
@@ -38,9 +42,9 @@ export default function AboutPage() {
                                     <li key={link.path}>
                                         <Link
                                             to={link.path}
-                                            className={`block px-4 py-3 rounded-xl text-[14px] font-medium transition-colors ${isActive
-                                                    ? "bg-[#e8f7ea] text-[#39a343]" // Активний пункт (зелений)
-                                                    : "text-gray-700 hover:bg-gray-50 hover:text-gray-900" // Звичайний пункт
+                                            className={`block px-4 py-2 rounded-xl text-[13px] transition-colors ${isActive
+                                                ? "bg-[#eafbef] text-[#2bb35a] font-semibold"
+                                                : "text-gray-700 font-medium hover:bg-gray-50 hover:text-gray-900"
                                                 }`}
                                         >
                                             {link.label}
@@ -67,7 +71,6 @@ export default function AboutPage() {
 
                     {/* Великий сірий блок з логотипом */}
                     <div className="bg-[#f5f6f8] rounded-3xl p-10 flex flex-col items-center justify-center mb-10 min-h-[300px]">
-                        {/* Тут використовуємо ваш логотип. Якщо у вас є окрема велика картинка з жабкою, просто замініть шлях у src */}
                         <img src="/img/Group 90.png" alt="Froggy Place Logo" className="h-24 md:h-32 object-contain" />
                     </div>
 
@@ -157,7 +160,7 @@ export default function AboutPage() {
                         </div>
                     </section>
 
-                    {/* Секція: Чекаємо саме на вас! (Заклик до дії) */}
+                    {/* Секція: Чекаємо саме на вас! */}
                     <section className="text-center py-8">
                         <h3 className="text-[24px] font-bold text-gray-900 mb-3">Чекаємо саме на вас!</h3>
                         <p className="text-[15px] text-gray-600 mb-4">Приєднуйтеся до тисяч покупців, які вже обирають вигідний шопінг разом із Froggy Place.</p>

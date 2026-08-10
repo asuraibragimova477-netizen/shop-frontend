@@ -81,7 +81,7 @@ export default function SubscriptionsPage() {
             `}</style>
 
             <div className="max-w-[1320px] mx-auto px-4 py-8 flex flex-col lg:flex-row gap-6 items-start page-enter">
-                
+
                 {/* ====== ЛІВИЙ САЙДБАР ====== */}
                 <aside className="w-full lg:w-[280px] shrink-0 flex flex-col gap-4">
                     <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-center gap-4">
@@ -104,9 +104,8 @@ export default function SubscriptionsPage() {
                                 <li key={index}>
                                     <Link
                                         to={item.path || "#"}
-                                        className={`flex items-center justify-between px-5 py-[13px] transition-colors ${
-                                            item.isActive ? "bg-[#eafbef] text-[#2bb35a]" : "text-gray-600 hover:bg-gray-50"
-                                        }`}
+                                        className={`flex items-center justify-between px-5 py-[13px] transition-colors ${item.isActive ? "bg-[#eafbef] text-[#2bb35a]" : "text-gray-600 hover:bg-gray-50"
+                                            }`}
                                     >
                                         <div className="flex items-center gap-4">
                                             <svg className={`w-4 h-4 ${item.isActive ? 'text-[#2bb35a]' : 'text-gray-500'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
@@ -139,16 +138,15 @@ export default function SubscriptionsPage() {
                                 <div className="space-y-6">
                                     {mailingOptions.map((opt) => (
                                         <label key={opt.key} className="flex items-start gap-3.5 cursor-pointer group">
-                                            <input 
-                                                type="checkbox" 
-                                                className="hidden" 
-                                                checked={preferences[opt.key]} 
-                                                onChange={() => handleToggle(opt.key)} 
+                                            <input
+                                                type="checkbox"
+                                                className="hidden"
+                                                checked={preferences[opt.key]}
+                                                onChange={() => handleToggle(opt.key)}
                                             />
                                             {/* Кастомний чекбокс */}
-                                            <div className={`w-[22px] h-[22px] mt-0.5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
-                                                preferences[opt.key] ? 'bg-[#2bb35a] border-[#2bb35a]' : 'border-gray-300 group-hover:border-[#2bb35a]'
-                                            }`}>
+                                            <div className={`w-[22px] h-[22px] mt-0.5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${preferences[opt.key] ? 'bg-[#2bb35a] border-[#2bb35a]' : 'border-gray-300 group-hover:border-[#2bb35a]'
+                                                }`}>
                                                 {preferences[opt.key] && (
                                                     <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3.5">
                                                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -170,16 +168,15 @@ export default function SubscriptionsPage() {
                                 <div className="space-y-4">
                                     {channelOptions.map((opt) => (
                                         <label key={opt.key} className="flex items-center gap-3.5 cursor-pointer group">
-                                            <input 
-                                                type="checkbox" 
-                                                className="hidden" 
-                                                checked={preferences[opt.key]} 
-                                                onChange={() => handleToggle(opt.key)} 
+                                            <input
+                                                type="checkbox"
+                                                className="hidden"
+                                                checked={preferences[opt.key]}
+                                                onChange={() => handleToggle(opt.key)}
                                             />
                                             {/* Кастомний чекбокс */}
-                                            <div className={`w-[22px] h-[22px] rounded-md border flex items-center justify-center shrink-0 transition-colors ${
-                                                preferences[opt.key] ? 'bg-[#2bb35a] border-[#2bb35a]' : 'border-gray-300 group-hover:border-[#2bb35a]'
-                                            }`}>
+                                            <div className={`w-[22px] h-[22px] rounded-md border flex items-center justify-center shrink-0 transition-colors ${preferences[opt.key] ? 'bg-[#2bb35a] border-[#2bb35a]' : 'border-gray-300 group-hover:border-[#2bb35a]'
+                                                }`}>
                                                 {preferences[opt.key] && (
                                                     <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3.5">
                                                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />

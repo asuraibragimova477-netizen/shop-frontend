@@ -44,7 +44,20 @@ import TermsPage from './pages/TermsPage.jsx';
 import VacanciesPage from './pages/VacanciesPage.jsx';
 import ContactsPage from "./pages/ContactsPage.jsx";
 import FaqPage from "./pages/FaqPage.jsx";
-
+import CreditPage from "./pages/CreditPage.jsx";
+import WarrantyPage from "./pages/WarrantyPage.jsx";
+import ReturnsPage from "./pages/ReturnsPage.jsx";
+import ServicesHubPage from "./pages/ServicesHubPage.jsx";
+import FroggyCardPage from "./pages/FroggyCardPage.jsx";
+import CertificatesPage from "./pages/GiftCertificatesPage.jsx";
+import ExchangePage from "./pages/ExchangePage.jsx";
+import CorporatePage from "./pages/CorporatePage.jsx";
+import SellPage from "./pages/SellPage.jsx";
+import AdvertisingPage from "./pages/AdvertisingPage.jsx";
+import PartnershipPage from "./pages/PartnershipPage.jsx";
+import BonusCentersPage from "./pages/BonusCentersPage.jsx";
+import FranchisingPage from "./pages/FranchisingPage.jsx";
+import RentPage from "./pages/RentPage.jsx";
 // Імпорт сторінок адмінки
 import AdminLayout from "./layouts/AdminLayout";
 import AdminProductsPage from "./pages/admin/AdminProductsPage";
@@ -53,6 +66,7 @@ import EditProductPage from "./pages/admin/EditProductPage.jsx";
 import AdminCategoriesPage from "./pages/admin/AdminCategoriesPage";
 import AdminOrdersPage from "./pages/admin/AdminOrdersPage";
 import AdminUsersPage from "./pages/admin/AdminUsersPage";
+import DeliveryPage from "./pages/DeliveryPage.jsx";
 
 
 // Створюємо обгортку для публічної частини магазину
@@ -119,6 +133,24 @@ export default function App() {
         <Route path="/vacancies" element={<VacanciesPage />} />
         <Route path="/contacts" element={<ContactsPage />} />
         <Route path="/faq" element={<FaqPage />} />
+        <Route path="/delivery" element={<DeliveryPage />} />
+        <Route path="/installments" element={<CreditPage />} />
+        <Route path="/warranty" element={<WarrantyPage />} />
+        <Route path="/returns" element={<ReturnsPage />} />
+        <Route path="/service-centers" element={<ServicesHubPage />} />
+        <Route path="/card" element={<FroggyCardPage />} />
+        <Route path="/certificates" element={<CertificatesPage />} />
+        <Route path="/gift-cards" element={<CertificatesPage />} />
+        <Route path="/buy-certificate" element={<CertificatesPage />} />
+        <Route path="/corporate-certificates" element={<CertificatesPage />} />
+        <Route path="/exchange" element={<ExchangePage />} />
+        <Route path="/corporate" element={<CorporatePage />} />
+        <Route path="/sell" element={<SellPage />} />
+        <Route path="/advertising" element={<AdvertisingPage />} />
+        <Route path="/partnership" element={<PartnershipPage />} />
+        <Route path="/bonus-centers" element={<BonusCentersPage />} />
+        <Route path="/franchising" element={<FranchisingPage />} />
+        <Route path="/rent" element={<RentPage />} />
       </Route>
 
       {/* ⚙️ АДМІН-ПАНЕЛЬ */}

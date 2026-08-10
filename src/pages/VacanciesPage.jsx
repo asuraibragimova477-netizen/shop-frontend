@@ -16,7 +16,7 @@ export default function VacanciesPage() {
         { path: "/warranty", label: "Гарантія" },
         { path: "/returns", label: "Повернення товару" },
         { path: "/service", label: "Сервісні центри" },
-        { path: "/bonus", label: "Бонусний рахунок Froggy" },
+        { path: "/bonus-centers", label: "Бонусний рахунок Froggy" },
         { path: "/card", label: "Картка Froggy Place" },
         { path: "/gift-cards", label: "Подарункові сертифікати" },
         { path: "/exchange", label: "Froggy обмін" },
@@ -33,7 +33,7 @@ export default function VacanciesPage() {
             <div className="w-full max-w-[1320px] mx-auto px-4 flex flex-col lg:flex-row gap-8">
 
                 {/* САЙДБАР (Бокове меню) */}
-                <aside className="w-full lg:w-[280px] shrink-0">
+                <aside className="w-full lg:w-[280px] shrink-0 hidden lg:block">
                     <div className="bg-white rounded-2xl shadow-sm p-4 sticky top-[80px]">
                         <ul className="flex flex-col gap-1">
                             {sidebarLinks.map((link) => {
@@ -42,9 +42,9 @@ export default function VacanciesPage() {
                                     <li key={link.path}>
                                         <Link
                                             to={link.path}
-                                            className={`block px-4 py-3 rounded-xl text-[14px] font-medium transition-colors ${isActive
-                                                    ? "bg-[#e8f7ea] text-[#39a343]" // Активний пункт (зелений)
-                                                    : "text-gray-700 hover:bg-gray-50 hover:text-gray-900" // Звичайний пункт
+                                            className={`block px-4 py-2 rounded-xl text-[13px] transition-colors ${isActive
+                                                ? "bg-[#eafbef] text-[#2bb35a] font-semibold"
+                                                : "text-gray-700 font-medium hover:bg-gray-50 hover:text-gray-900"
                                                 }`}
                                         >
                                             {link.label}
@@ -57,7 +57,7 @@ export default function VacanciesPage() {
                 </aside>
 
                 {/* ГОЛОВНИЙ КОНТЕНТ */}
-                <main className="flex-1 min-w-0">
+                <main className="flex-1 bg-transparent min-w-0">
                     <h1 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-6">Вакансії</h1>
 
                     {/* Кроки (Steps) */}
@@ -122,7 +122,6 @@ export default function VacanciesPage() {
                                 <img src="/img/picture3.png" alt="Команда 2" className="absolute inset-0 w-full h-full object-cover" />
                             </div>
                             <div className="rounded-3xl overflow-hidden relative min-h-[140px] shadow-sm bg-green-600">
-                                {/* Заглушка або картинка */}
                                 <img src="/img/picture2.png" alt="Команда 3" className="absolute inset-0 w-full h-full object-cover" />
                             </div>
                             <div className="rounded-3xl overflow-hidden relative min-h-[140px] shadow-sm">
@@ -183,7 +182,6 @@ export default function VacanciesPage() {
                             </button>
                         </div>
                     </div>
-
                 </main>
             </div>
         </div>

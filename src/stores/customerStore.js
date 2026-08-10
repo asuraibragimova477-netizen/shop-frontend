@@ -22,6 +22,24 @@ const useCustomerStore = create((set) => ({
             }
         }
         set({ error: "Не вдалося завантажити користувачів", isLoading: false });
+    },
+
+    // НОВА ФУНКЦІЯ: Відправка заявки корпоративного клієнта
+    submitCorporateApplication: async (formData) => {
+        set({ isLoading: true, error: null });
+        try {
+            // Звертаємося до ендпоінту, який налаштований на вашому бекенді
+            // Якщо шлях інший, замініть "/corporate-clients" на потрібний
+            const response = await api.post("/corporate-clients", formData);
+            set({ isLoading: false });
+            return response.data;
+        } catch (error) {
+            set({
+                error: error.response?.data?.message || "Не вдалося відправити заявку. Спробуйте пізніше.",
+                isLoading: false
+            });
+            throw error; // Прокидаємо помилку далі, щоб компонент міг на неї відреагувати
+        }
     }
 }));
 

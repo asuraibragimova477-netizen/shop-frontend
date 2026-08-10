@@ -23,7 +23,7 @@ export default function ContactsPage() {
                         <li><Link to="/warranty" className="block px-3 py-2 rounded-xl hover:bg-gray-50 hover:text-purple-600 transition">Гарантія</Link></li>
                         <li><Link to="/returns" className="block px-3 py-2 rounded-xl hover:bg-gray-50 hover:text-purple-600 transition">Повернення товару</Link></li>
                         <li><Link to="/service" className="block px-3 py-2 rounded-xl hover:bg-gray-50 hover:text-purple-600 transition">Сервісні центри</Link></li>
-                        <li><Link to="/bonus" className="block px-3 py-2 rounded-xl hover:bg-gray-50 hover:text-purple-600 transition">Бонусний рахунок Froggy</Link></li>
+                        <li><Link to="/bonus-centers" className="block px-3 py-2 rounded-xl hover:bg-gray-50 hover:text-purple-600 transition">Бонусний рахунок Froggy</Link></li>
                         <li><Link to="/card" className="block px-3 py-2 rounded-xl hover:bg-gray-50 hover:text-purple-600 transition">Картка Froggy Place</Link></li>
                         <li><Link to="/gift-cards" className="block px-3 py-2 rounded-xl hover:bg-gray-50 hover:text-purple-600 transition">Подарункові сертифікати</Link></li>
                         <li><Link to="/exchange" className="block px-3 py-2 rounded-xl hover:bg-gray-50 hover:text-purple-600 transition">Froggy обмін</Link></li>
